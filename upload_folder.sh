@@ -35,6 +35,6 @@ if [ ${#CURL_ARGS[@]} -eq 0 ]; then
 fi
 
 echo "正在上传文件夹 '$FOLDER_PATH'..."
-# 使用 eval 来正确处理带有空格和引号的参数
-eval curl -X POST "${CURL_ARGS[@]}" "$UPLOAD_URL"
+# 直接执行 curl 命令，因为参数已经以数组形式正确处理
+curl -X POST "${CURL_ARGS[@]}" "$UPLOAD_URL"
 echo -e "\n上传完成。"
